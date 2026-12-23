@@ -30,7 +30,7 @@ const sendToken = (
     { expiresIn: "7d" }
   );
   res.cookie("token", token, cookieOptions);
-  res.json({ success: true, user });
+  res.json({ success: true, user, token });
 };
 
 const registerSchema = z.object({
