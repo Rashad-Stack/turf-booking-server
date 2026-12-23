@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PLAYER
+  OWNER
+  ADMIN
+}
+
+enum BookingStatus {
+  PENDING
+  PAID
+  APPROVED
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+}
+
+model User {
+  id        String    @id @default(cuid())
+  name      String
+  email     String    @unique
+  password  String?
+  googleId  String?   @unique
+  avatar    String?
+  role      Role      @default(PLAYER)
+  isBlocked Boolean   @default(false)
+  turfs     Turf[]    @relation("OwnerTurfs")
+  bookings  Booking[] @relation("PlayerBookings")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Turf {
+  id           String    @id @default(cuid())
+  name         String
+  description  String
+  area         String
+  address      String
+  sport        String    @default("Football")
+  pricePerHour Int
+  imageUrl     String
+  isActive     Boolean   @default(true)
+  ownerId      String
+  owner        User      @relation("OwnerTurfs", fields: [ownerId], references: [id])
+  bookings     Booking[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Booking {
+  id         String        @id @default(cuid())
+  playerId   String
+  player     User          @relation("PlayerBookings", fields: [playerId], references: [id])
+  turfId     String
+  turf       Turf          @relation(fields: [turfId], references: [id])
+  date       String
+  startTime  String
+  endTime    String
+  totalPrice Int
+  status     BookingStatus @default(PENDING)
+  payment    Payment?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@unique([turfId, date, startTime])
+}
+
+model Payment {
+  id              String        @id @default(cuid())
+  bookingId       String        @unique
+  booking         Booking       @relation(fields: [bookingId], references: [id])
+  stripeSessionId String        @unique
+  amount          Int
+  status          PaymentStatus @default(PENDING)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
