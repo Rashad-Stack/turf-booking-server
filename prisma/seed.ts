@@ -68,6 +68,43 @@ async function main() {
       area: "Badda",
       pricePerHour: 1000,
     },
+    {
+      name: "Banani Kickoff Arena",
+      area: "Banani",
+      pricePerHour: 1600,
+      imageUrl: "https://images.unsplash.com/photo-1529900748604-07564a03e7a6",
+    },
+    {
+      name: "Mohammadpur Sports Hub",
+      area: "Mohammadpur",
+      pricePerHour: 1100,
+      imageUrl: "https://images.unsplash.com/photo-1574629810360-7efbbe195018",
+    },
+    {
+      name: "Bashundhara Play Zone",
+      area: "Bashundhara",
+      pricePerHour: 2000,
+      imageUrl: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2",
+    },
+    {
+      name: "Farmgate Futsal Court",
+      area: "Farmgate",
+      pricePerHour: 900,
+      sport: "Futsal",
+      imageUrl: "https://images.unsplash.com/photo-1518604666860-9ed391f76460",
+    },
+    {
+      name: "Gulshan Elite Turf",
+      area: "Gulshan",
+      pricePerHour: 2500,
+      imageUrl: "https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9",
+    },
+    {
+      name: "Jatrabari Goal Ground",
+      area: "Jatrabari",
+      pricePerHour: 800,
+      imageUrl: "https://images.unsplash.com/photo-1526232761682-d26e03ac148e",
+    },
   ];
 
   for (const t of turfs) {
@@ -82,8 +119,9 @@ async function main() {
         description: `${t.name} — floodlit artificial turf, changing room and parking.`,
         area: t.area,
         address: `${t.area}, Dhaka`,
-        imageUrl: "https://images.unsplash.com/photo-1459865264687-595d652de67e",
+        imageUrl: t.imageUrl ?? "https://images.unsplash.com/photo-1459865264687-595d652de67e",
         pricePerHour: t.pricePerHour,
+        sport: t.sport ?? "Football",
         ownerId: owner.id,
       },
     });
