@@ -118,6 +118,11 @@ router.post("/google", async (req: AuthRequest, res: Response) => {
     `https://oauth2.googleapis.com/tokeninfo?id_token=${credential}`
   );
   if (!tokenInfoRes.ok) {
+    console.error(
+      "Google tokeninfo failed:",
+      tokenInfoRes.status,
+      await tokenInfoRes.text().catch(() => "")
+    );
     res.status(401).json({ success: false, message: "Invalid Google token" });
     return;
   }
@@ -135,6 +140,10 @@ router.post("/google", async (req: AuthRequest, res: Response) => {
     payload.aud !== process.env.GOOGLE_CLIENT_ID ||
     payload.email_verified !== "true"
   ) {
+    console.error("Google token validation failed:", {
+      audMatch: payload.aud === process.env.GOOGLE_CLIENT_ID,
+      emailVerified: payload.email_verified,
+    });
     res.status(401).json({ success: false, message: "Invalid Google token" });
     return;
   }

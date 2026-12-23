@@ -84,7 +84,7 @@ async function main() {
       name: "Bashundhara Play Zone",
       area: "Bashundhara",
       pricePerHour: 2000,
-      imageUrl: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2",
+      imageUrl: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800&q=80",
     },
     {
       name: "Farmgate Futsal Court",
