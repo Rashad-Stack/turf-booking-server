@@ -16,6 +16,7 @@ const cookieOptions: CookieOptions = {
   sameSite: (process.env.NODE_ENV === "production"
     ? "none"
     : "lax") as "lax" | "none" | "strict",
+  path: "/",
   maxAge: COOKIE_MAX_AGE,
 };
 
