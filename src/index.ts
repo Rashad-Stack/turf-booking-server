@@ -22,11 +22,6 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
-app.use((req, res, next) => {
-  console.log("REQ", req.method, req.path);
-  next();
-});
-
 app.get("/", (_req, res) => {
   res.json({ success: true, message: "Turf Booking API is running" });
 });
