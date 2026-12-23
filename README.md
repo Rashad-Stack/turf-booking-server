@@ -94,3 +94,20 @@ Copy `.env.example` to `.env` and fill in:
 ## Deployment
 
 The server is configured to deploy on Render. Set all environment variables in the Render dashboard and use `npm start` as the start command.
+
+## Live Links
+- API: https://turf-booking-server-9ssv.onrender.com
+- Client: https://turf-booking-client-one.vercel.app
+- Client repo: https://github.com/Rashad-Stack/turf-booking-client
+
+## Test Logins
+admin@turfbook.test / owner@turfbook.test / player@turfbook.test — password Test@1234
+
+## Token Storage Decision
+JWT issued for email/password and Google login; httpOnly cookie + JSON Bearer fallback; client proxies /api through Next rewrites for first-party cookie. verifyToken 401, requireRole 403.
+
+## One Design Decision
+No double-booking via unique constraint (turfId, date, startTime), 409 on conflict, cancelled frees slot.
+
+## Payment Note
+Stripe test mode, server-side session verification before PAID; BDT amount sent as USD cents in test charge.
