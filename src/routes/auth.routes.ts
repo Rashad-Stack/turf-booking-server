@@ -115,7 +115,7 @@ router.post("/google", async (req: AuthRequest, res: Response) => {
   }
 
   const tokenInfoRes = await fetch(
-    `https://oauth2.googleapis.com/tokeninfo?id_token=${credential}`
+    `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`
   );
   if (!tokenInfoRes.ok) {
     console.error(
@@ -130,19 +130,24 @@ router.post("/google", async (req: AuthRequest, res: Response) => {
   const payload = (await tokenInfoRes.json()) as {
     aud: string;
     email: string;
-    email_verified: string;
+    email_verified: string | boolean;
     name?: string;
     picture?: string;
     sub: string;
   };
 
-  if (
-    payload.aud !== process.env.GOOGLE_CLIENT_ID ||
-    payload.email_verified !== "true"
-  ) {
+  const expectedAud = process.env.GOOGLE_CLIENT_ID;
+  const receivedAud = payload.aud.trim();
+  const emailVerified =
+    payload.email_verified === true || payload.email_verified === "true";
+
+  if (receivedAud !== expectedAud || !emailVerified) {
     console.error("Google token validation failed:", {
-      audMatch: payload.aud === process.env.GOOGLE_CLIENT_ID,
-      emailVerified: payload.email_verified,
+      expectedAud,
+      receivedAud,
+      audMatch: receivedAud === expectedAud,
+      emailVerified,
+      emailVerifiedRaw: payload.email_verified,
     });
     res.status(401).json({ success: false, message: "Invalid Google token" });
     return;
