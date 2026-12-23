@@ -5,6 +5,8 @@ import express from "express";
 import authRoutes from "./routes/auth.routes";
 import turfRoutes from "./routes/turf.routes";
 import adminRoutes from "./routes/admin.routes";
+import bookingRoutes from "./routes/booking.routes";
+import paymentRoutes from "./routes/payment.routes";
 
 dotenv.config();
 
@@ -27,6 +29,8 @@ app.get("/", (_req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/turfs", turfRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/bookings", bookingRoutes);
+app.use("/api/payments", paymentRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
